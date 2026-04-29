@@ -1,0 +1,54 @@
+{
+  "categories": [
+    {
+      "id": "cat_1",
+      "name": "文档",
+      "keywords": ["doc", "docx", "pdf", "txt", "rtf", "odt", "wps", "文稿", "文档"],
+      "color": "#3B82F6",
+      "order": 0
+    },
+    {
+      "id": "cat_2",
+      "name": "图片",
+      "keywords": ["jpg", "jpeg", "png", "gif", "bmp", "svg", "webp", "ico", "tiff", "psd"],
+      "color": "#10B981",
+      "order": 1
+    },
+    {
+      "id": "cat_3",
+      "name": "视频",
+      "keywords": ["mp4", "avi", "mkv", "mov", "wmv", "flv", "webm", "m4v"],
+      "color": "#F59E0B",
+      "order": 2
+    },
+    {
+      "id": "cat_4",
+      "name": "音频",
+      "keywords": ["mp3", "wav", "flac", "aac", "ogg", "wma", "m4a"],
+      "color": "#EF4444",
+      "order": 3
+    },
+    {
+      "id": "cat_5",
+      "name": "压缩包",
+      "keywords": ["zip", "rar", "7z", "tar", "gz", "bz2", "xz"],
+      "color": "#8B5CF6",
+      "order": 4
+    },
+    {
+      "id": "cat_6",
+      "name": "代码",
+      "keywords": ["js", "ts", "py", "java", "cpp", "c", "h", "html", "css", "json", "xml", "sql", "sh", "bat", "vue", "jsx", "tsx", "go", "rs", "php"],
+      "color": "#EC4899",
+      "order": 5
+    },
+    {
+      "id": "cat_7",
+      "name": "其他",
+      "keywords": [],
+      "color": "#6B7280",
+      "order": 6
+    }
+  ],
+  "next_id": 8
+}

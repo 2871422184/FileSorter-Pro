@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "id": 11,
+      "name": "新建文本文档.txt",
+      "path": "C:\\Users\\lucky\\WorkBuddy\\20260429121245\\data\\uploads\\新建文本文档.txt",
+      "size": 1277,
+      "size_str": "1.2 KB",
+      "ext": "txt",
+      "file_type": "document",
+      "tags": [],
+      "date_added": "2026-04-29T12:38:32.154036",
+      "date_modified": "2026-04-29T12:38:32.154037",
+      "thumbnail": null,
+      "hash": "114f85eb59f5fef43100bbd85237bb86",
+      "category_ids": [
+        "cat_1"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "2026防溺水知识竞赛竞赛校级比赛情况.xlsx",
+      "path": "C:\\Users\\lucky\\WorkBuddy\\20260429121245\\data\\uploads\\2026防溺水知识竞赛竞赛校级比赛情况.xlsx",
+      "size": 13739,
+      "size_str": "13.4 KB",
+      "ext": "xlsx",
+      "file_type": "document",
+      "tags": [],
+      "date_added": "2026-04-29T12:56:08.653708",
+      "date_modified": "2026-04-29T12:56:08.653709",
+      "thumbnail": null,
+      "hash": "032935454ae98b0069940dbc00bee6fa",
+      "category_ids": [
+        "cat_1",
+        "cat_8"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "测试中文文件.txt",
+      "path": "C:\\Users\\lucky\\WorkBuddy\\20260429121245\\data\\uploads\\测试中文文件.txt",
+      "size": 22,
+      "size_str": "22 B",
+      "ext": "txt",
+      "file_type": "document",
+      "tags": [],
+      "date_added": "2026-04-29T13:00:01.144658",
+      "date_modified": "2026-04-29T12:59:30.542989",
+      "thumbnail": null,
+      "hash": "b13c062e517bad1309566bb36dba8b69",
+      "category_ids": [
+        "cat_1"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "test_report.txt",
+      "path": "C:\\Users\\lucky\\WorkBuddy\\20260429121245\\data\\uploads\\test_report.txt",
+      "size": 5,
+      "size_str": "5 B",
+      "ext": "txt",
+      "file_type": "document",
+      "category_ids": [
+        "cat_1"
+      ],
+      "tags": [],
+      "date_added": "2026-04-29T13:15:30.087191",
+      "date_modified": "2026-04-29T13:15:27.874492",
+      "thumbnail": null,
+      "hash": "d8e8fca2dc0f896fd7cb4cb0031ba249"
+    }
+  ],
+  "next_id": 15
+}
