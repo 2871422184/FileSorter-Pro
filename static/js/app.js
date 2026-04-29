@@ -467,17 +467,23 @@ function renderCardView(files) {
   files.forEach(f => {
     const sel = state.selectedFiles.has(f.id);
     const tags = state.tags.filter(t => (f.tags || []).includes(t.id));
+    const isFolder = f.is_folder;
+    const metaBadge = isFolder
+      ? `<span class="file-type-badge folder">📁 ${f.file_count} 个文件</span>`
+      : `<span class="file-type-badge ${f.file_type}">${f.ext.toUpperCase() || '?'}</span>`;
+    const metaSize = isFolder ? `共 ${f.size_str}` : f.size_str;
 
     html += `
-      <div class="file-card ${sel ? 'selected' : ''}"
+      <div class="file-card ${sel ? 'selected' : ''} ${isFolder ? 'folder-card' : ''}"
            onclick="toggleSelectFile(${f.id}, event)"
-           ondblclick="openFile(${f.id})"
+           ondblclick="${isFolder ? `openFileFolderById(${f.id})` : `openFile(${f.id})`}"
            oncontextmenu="showFileContext(event, ${f.id})">
-        <div class="file-card-thumb">
+        <div class="file-card-thumb ${isFolder ? 'folder-thumb' : ''}">
           ${f.thumbnail
             ? `<img src="/api/thumbnails/${f.thumbnail}" alt="${escHtml(f.name)}" loading="lazy">`
             : getTypeIcon(f.file_type, f.ext)
           }
+          ${isFolder ? `<span class="folder-file-count">${f.file_count}</span>` : ''}
           <div class="select-check" onclick="toggleCheckbox(${f.id}, event)">
             ${sel ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
           </div>
@@ -485,8 +491,8 @@ function renderCardView(files) {
         <div class="file-card-info">
           <div class="file-card-name" title="${escHtml(f.name)}">${escHtml(f.name)}</div>
           <div class="file-card-meta">
-            <span class="file-type-badge ${f.file_type}">${f.ext.toUpperCase() || '?'}</span>
-            <span>${f.size_str}</span>
+            ${metaBadge}
+            <span>${metaSize}</span>
           </div>
           <div class="file-card-categories">${getCategoryBadgesHtml(f)}</div>
           ${tags.length ? `<div class="file-card-tags">${tags.map(t => `<span class="tag-pill" style="background:${t.color}20;color:${t.color};font-size:10px;padding:1px 6px">${escHtml(t.name)}</span>`).join('')}</div>` : ''}
@@ -505,11 +511,17 @@ function renderListView(files) {
     const sel = state.selectedFiles.has(f.id);
     const tags = state.tags.filter(t => (f.tags || []).includes(t.id));
     const modDate = f.date_modified ? new Date(f.date_modified).toLocaleDateString('zh-CN') : '-';
+    const isFolder = f.is_folder;
+    const typeBadge = isFolder
+      ? `<span class="file-type-badge folder">📁 ${f.file_count}个文件</span>`
+      : `<span class="file-type-badge ${f.file_type}">${f.ext.toUpperCase() || '?'}</span>`;
+    const sizeText = isFolder ? `共 ${f.size_str}` : f.size_str;
+    const dblClick = isFolder ? `openFileFolderById(${f.id})` : `openFile(${f.id})`;
 
     html += `
-      <div class="file-list-row ${sel ? 'selected' : ''}"
+      <div class="file-list-row ${sel ? 'selected' : ''} ${isFolder ? 'folder-row' : ''}"
            onclick="toggleSelectFile(${f.id}, event)"
-           ondblclick="openFile(${f.id})"
+           ondblclick="${dblClick}"
            oncontextmenu="showFileContext(event, ${f.id})">
         <div class="checkbox-wrapper" onclick="event.stopPropagation();toggleCheckbox(${f.id}, event)">
           <input type="checkbox" ${sel ? 'checked' : ''} onclick="event.stopPropagation();toggleCheckbox(${f.id}, event)">
@@ -518,8 +530,8 @@ function renderListView(files) {
           <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="${getTypeColor(f.file_type)}" stroke-width="2">${getTypePath(f.file_type)}</svg>
           <span title="${escHtml(f.name)}">${escHtml(f.name)}</span>
         </div>
-        <div style="color:var(--text-secondary)">${f.size_str}</div>
-        <div><span class="file-type-badge ${f.file_type}">${f.ext.toUpperCase() || '?'}</span></div>
+        <div style="color:var(--text-secondary)">${sizeText}</div>
+        <div>${typeBadge}</div>
         <div class="file-list-categories">${getCategoryBadgesHtml(f)}</div>
         <div style="color:var(--text-tertiary);font-size:12px">${modDate}</div>
         <div>${tags.map(t => `<span class="tag-pill" style="background:${t.color}20;color:${t.color};font-size:10px;padding:1px 5px">${escHtml(t.name)}</span>`).join(' ')}</div>
@@ -536,7 +548,7 @@ function getTypeIcon(type, ext) {
 }
 
 function getTypeColor(type) {
-  const map = { document: '#3B82F6', image: '#10B981', video: '#F59E0B', audio: '#EF4444', archive: '#8B5CF6', code: '#EC4899', other: '#6B7280' };
+  const map = { document: '#3B82F6', image: '#10B981', video: '#F59E0B', audio: '#EF4444', archive: '#8B5CF6', code: '#EC4899', other: '#6B7280', folder: '#F59E0B' };
   return map[type] || map.other;
 }
 
@@ -549,6 +561,7 @@ function getTypePath(type) {
     archive: '<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>',
     code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
     other: '<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>',
+    folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
   };
   return paths[type] || paths.other;
 }
@@ -948,6 +961,10 @@ async function openFileFolder() {
   await api('POST', '/api/open-file-folder', { file_id: ids[0] });
 }
 
+async function openFileFolderById(id) {
+  await api('POST', '/api/open-file-folder', { file_id: id });
+}
+
 // ─── Auto Classify ────────────────────────────────────────────────────────────
 async function classifyAll() {
   const result = await api('POST', '/api/classify');
@@ -1121,6 +1138,26 @@ async function pickFiles() {
 async function pickFolder() {
   const data = await api('POST', '/api/pick-folder');
   if (data.path) await importPaths([data.path]);
+}
+
+async function pickFolderUnit() {
+  const data = await api('POST', '/api/pick-folder');
+  if (data.path) {
+    document.getElementById('importProgress').style.display = 'block';
+    document.getElementById('importProgressText').textContent = '导入文件夹中...';
+    document.getElementById('importProgressBar').style.width = '30%';
+    const result = await api('POST', '/api/files/import-folder-unit', { path: data.path });
+    document.getElementById('importProgressBar').style.width = '100%';
+    document.getElementById('importProgressText').textContent = `成功导入文件夹`;
+    setTimeout(() => {
+      document.getElementById('importProgress').style.display = 'none';
+      document.getElementById('importProgressBar').style.width = '0%';
+      closeModal('importModal');
+      loadFiles();
+      loadCategories();
+      toast(`已导入文件夹「${result.folder?.name || ''}」`, 'success');
+    }, 1000);
+  }
 }
 
 async function importPaths(paths) {

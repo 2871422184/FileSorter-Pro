@@ -2,53 +2,380 @@
   "categories": [
     {
       "id": "cat_1",
-      "name": "文档",
-      "keywords": ["doc", "docx", "pdf", "txt", "rtf", "odt", "wps", "文稿", "文档"],
-      "color": "#3B82F6",
+      "name": "心理健康",
+      "keywords": [
+        "心理",
+        "一对一",
+        "谈心",
+        "谈话"
+      ],
+      "color": "#FF3B30",
       "order": 0
     },
     {
       "id": "cat_2",
-      "name": "图片",
-      "keywords": ["jpg", "jpeg", "png", "gif", "bmp", "svg", "webp", "ico", "tiff", "psd"],
-      "color": "#10B981",
+      "name": "隐患排查",
+      "keywords": [
+        "隐患排查",
+        "台账",
+        "排查",
+        "隐患"
+      ],
+      "color": "#FF3B30",
       "order": 1
     },
     {
       "id": "cat_3",
-      "name": "视频",
-      "keywords": ["mp4", "avi", "mkv", "mov", "wmv", "flv", "webm", "m4v"],
-      "color": "#F59E0B",
+      "name": "预案与制度",
+      "keywords": [
+        "预案与制度",
+        "预案",
+        "制度"
+      ],
+      "color": "#FF3B30",
       "order": 2
     },
     {
       "id": "cat_4",
-      "name": "音频",
-      "keywords": ["mp3", "wav", "flac", "aac", "ogg", "wma", "m4a"],
-      "color": "#EF4444",
+      "name": "防溺水安全",
+      "keywords": [
+        "防溺水安全",
+        "溺水",
+        "互助小组",
+        "防溺水重点对象"
+      ],
+      "color": "#FF3B30",
       "order": 3
     },
     {
       "id": "cat_5",
-      "name": "压缩包",
-      "keywords": ["zip", "rar", "7z", "tar", "gz", "bz2", "xz"],
-      "color": "#8B5CF6",
+      "name": "交通安全",
+      "keywords": [
+        "交通",
+        "出行"
+      ],
+      "color": "#FF3B30",
       "order": 4
     },
     {
       "id": "cat_6",
-      "name": "代码",
-      "keywords": ["js", "ts", "py", "java", "cpp", "c", "h", "html", "css", "json", "xml", "sql", "sh", "bat", "vue", "jsx", "tsx", "go", "rs", "php"],
-      "color": "#EC4899",
+      "name": "矛盾纠纷",
+      "keywords": [
+        "矛盾纠纷",
+        "矛盾",
+        "纠纷",
+        "接待",
+        "接访"
+      ],
+      "color": "#FFCC00",
       "order": 5
     },
     {
       "id": "cat_7",
-      "name": "其他",
-      "keywords": [],
-      "color": "#6B7280",
+      "name": "消防安全",
+      "keywords": [
+        "消防安全",
+        "火灾",
+        "消防",
+        "应急演练",
+        "灭火器",
+        "消防栓",
+        "消防站"
+      ],
+      "color": "#FF9500",
       "order": 6
+    },
+    {
+      "id": "cat_8",
+      "name": "安全教育日/周",
+      "keywords": [
+        "国家安全",
+        "中小学安全",
+        "教育日",
+        "教育周"
+      ],
+      "color": "#007AFF",
+      "order": 7
+    },
+    {
+      "id": "cat_9",
+      "name": "反诈工作",
+      "keywords": [
+        "诈"
+      ],
+      "color": "#007AFF",
+      "order": 8
+    },
+    {
+      "id": "cat_10",
+      "name": "传染病预防",
+      "keywords": [
+        "传染病",
+        "晨午检",
+        "因病"
+      ],
+      "color": "#007AFF",
+      "order": 9
+    },
+    {
+      "id": "cat_11",
+      "name": "学生活动安全",
+      "keywords": [
+        "课间",
+        "监管"
+      ],
+      "color": "#007AFF",
+      "order": 10
+    },
+    {
+      "id": "cat_12",
+      "name": "重点关注学生",
+      "keywords": [
+        "特殊学生",
+        "重点学生"
+      ],
+      "color": "#007AFF",
+      "order": 11
+    },
+    {
+      "id": "cat_13",
+      "name": "传销邪教",
+      "keywords": [
+        "传销",
+        "邪教"
+      ],
+      "color": "#007AFF",
+      "order": 12
+    },
+    {
+      "id": "cat_14",
+      "name": "家长会",
+      "keywords": [
+        "家长会"
+      ],
+      "color": "#007AFF",
+      "order": 13
+    },
+    {
+      "id": "cat_15",
+      "name": "安全提醒",
+      "keywords": [
+        "安全提醒"
+      ],
+      "color": "#007AFF",
+      "order": 14
+    },
+    {
+      "id": "cat_16",
+      "name": "国旗下讲话",
+      "keywords": [
+        "国旗下讲话"
+      ],
+      "color": "#007AFF",
+      "order": 15
+    },
+    {
+      "id": "cat_17",
+      "name": "假期安全",
+      "keywords": [
+        "寒假",
+        "暑假",
+        "中秋",
+        "国庆",
+        "劳动节",
+        "值班"
+      ],
+      "color": "#007AFF",
+      "order": 16
+    },
+    {
+      "id": "cat_18",
+      "name": "主题班会",
+      "keywords": [
+        "班会"
+      ],
+      "color": "#007AFF",
+      "order": 17
+    },
+    {
+      "id": "cat_19",
+      "name": "安全培训",
+      "keywords": [
+        "培训"
+      ],
+      "color": "#007AFF",
+      "order": 18
+    },
+    {
+      "id": "cat_20",
+      "name": "疏散演练",
+      "keywords": [
+        "演练"
+      ],
+      "color": "#007AFF",
+      "order": 19
+    },
+    {
+      "id": "cat_21",
+      "name": "班级管理",
+      "keywords": [
+        "班主任",
+        "晨午检",
+        "因病缺勤",
+        "花名册",
+        "员",
+        "因病缺课",
+        "寝室"
+      ],
+      "color": "#007AFF",
+      "order": 20
+    },
+    {
+      "id": "cat_22",
+      "name": "工作方案/小结",
+      "keywords": [
+        "方案",
+        "总结",
+        "小结",
+        "汇报",
+        "情况",
+        "工作"
+      ],
+      "color": "#007AFF",
+      "order": 21
+    },
+    {
+      "id": "cat_23",
+      "name": "各类比赛",
+      "keywords": [
+        "比赛",
+        "竞赛",
+        "获奖",
+        "征文",
+        "绘画",
+        "手抄报"
+      ],
+      "color": "#007AFF",
+      "order": 22
+    },
+    {
+      "id": "cat_24",
+      "name": "校园周边安全",
+      "keywords": [
+        "周边"
+      ],
+      "color": "#007AFF",
+      "order": 23
+    },
+    {
+      "id": "cat_25",
+      "name": "百日攻坚",
+      "keywords": [
+        "百日攻坚"
+      ],
+      "color": "#007AFF",
+      "order": 24
+    },
+    {
+      "id": "cat_26",
+      "name": "校园欺凌/性侵",
+      "keywords": [
+        "欺凌",
+        "性侵"
+      ],
+      "color": "#007AFF",
+      "order": 25
+    },
+    {
+      "id": "cat_27",
+      "name": "法治教育",
+      "keywords": [
+        "法治教育",
+        "法治",
+        "宪法",
+        "法"
+      ],
+      "color": "#007AFF",
+      "order": 26
+    },
+    {
+      "id": "cat_28",
+      "name": "学校文件",
+      "keywords": [
+        "公章",
+        "签名",
+        "签字",
+        "花名册",
+        "任课"
+      ],
+      "color": "#007AFF",
+      "order": 27
+    },
+    {
+      "id": "cat_29",
+      "name": "家访工作",
+      "keywords": [
+        "家访",
+        "万师访万家",
+        "访"
+      ],
+      "color": "#007AFF",
+      "order": 28
+    },
+    {
+      "id": "cat_30",
+      "name": "师德师风",
+      "keywords": [
+        "师德"
+      ],
+      "color": "#007AFF",
+      "order": 29
+    },
+    {
+      "id": "cat_31",
+      "name": "个人文件",
+      "keywords": [
+        "肖智龙",
+        "证件照",
+        "审批表"
+      ],
+      "color": "#007AFF",
+      "order": 30
+    },
+    {
+      "id": "cat_32",
+      "name": "平安校园建设",
+      "keywords": [
+        "平安校园",
+        "月报",
+        "综治"
+      ],
+      "color": "#007AFF",
+      "order": 31
+    },
+    {
+      "id": "cat_33",
+      "name": "森林防火",
+      "keywords": [
+        "森林防火"
+      ],
+      "color": "#007AFF",
+      "order": 32
+    },
+    {
+      "id": "cat_34",
+      "name": "校园安防建设",
+      "keywords": [
+        "护学岗",
+        "八件套",
+        "保安",
+        "门卫",
+        "防暴",
+        "应急单元"
+      ],
+      "color": "#007AFF",
+      "order": 33
     }
   ],
-  "next_id": 8
+  "next_id": 35
 }

@@ -1205,7 +1205,7 @@ def import_from_path():
     cats = load_categories()
     paths = request.json.get('paths', [])
     imported = 0
-    
+
     for p in paths:
         path = Path(p)
         if path.exists():
@@ -1220,9 +1220,80 @@ def import_from_path():
                             imported += 1
                         except Exception:
                             pass
-    
+
     save_files(data)
     return jsonify({"success": True, "imported": imported})
+
+
+@app.route('/api/files/import-folder-unit', methods=['POST'])
+def import_folder_unit():
+    """Import a folder as a single unit, preserving its structure."""
+    data = load_files()
+    cats = load_categories()
+    config = load_config()
+    folder_path = request.json.get('path', '')
+
+    if not folder_path:
+        return jsonify({"success": False, "error": "No path provided"}), 400
+
+    path = Path(folder_path)
+    if not path.exists() or not path.is_dir():
+        return jsonify({"success": False, "error": "Invalid folder path"}), 400
+
+    # Collect file info in the folder
+    sub_files = []
+    total_size = 0
+    file_count = 0
+    for fp in path.rglob('*'):
+        if fp.is_file():
+            try:
+                stat = fp.stat()
+                total_size += stat.st_size
+                file_count += 1
+                # Only store first 100 sub-files for preview
+                if len(sub_files) < 100:
+                    sub_files.append({
+                        "name": fp.name,
+                        "relative_path": str(fp.relative_to(path)),
+                        "size": stat.st_size,
+                        "ext": fp.suffix.lower().lstrip('.')
+                    })
+            except Exception:
+                pass
+
+    # Auto-classify based on folder name
+    if config.get('auto_classify', True):
+        cat_ids = auto_classify_multi(path.name, cats['categories'])
+    else:
+        cat_ids = []
+
+    folder_entry = {
+        "id": data['next_id'],
+        "name": path.name,
+        "path": str(path),
+        "size": total_size,
+        "size_str": get_file_size_str(total_size),
+        "ext": "",
+        "file_type": "folder",
+        "category_ids": cat_ids,
+        "tags": [],
+        "date_added": datetime.now().isoformat(),
+        "date_modified": datetime.fromtimestamp(path.stat().st_mtime).isoformat(),
+        "thumbnail": None,
+        "hash": None,
+        "is_folder": True,
+        "file_count": len(sub_files),
+        "sub_files": sub_files
+    }
+
+    # Auto-organize into category folders
+    storage_path = Path(config.get('storage_path', str(DATA_DIR / 'uploads')))
+    organize_file_to_folders(folder_entry, cats['categories'], config, storage_path)
+
+    data['files'].append(folder_entry)
+    data['next_id'] += 1
+    save_files(data)
+    return jsonify({"success": True, "imported": 1, "folder": folder_entry})
 
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
